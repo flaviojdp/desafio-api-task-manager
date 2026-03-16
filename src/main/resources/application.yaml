@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: api-task-manager
+
+  # Configuracao do Banco H2
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  # Habilita o Console do H2
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # Garante que o Liquibase use o arquivo correto
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: 9999
