@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface UserRepository {
 
-    void create(User user);
+    User create(User user);
     Optional<User> findById(UUID id);
     List<User> findAllById(List<UUID> ids);
 }

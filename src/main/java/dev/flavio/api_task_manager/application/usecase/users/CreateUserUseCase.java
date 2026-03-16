@@ -7,14 +7,16 @@ import dev.flavio.api_task_manager.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class CreateUserUseCase {
 
     private final UserRepository repository;
 
-    public void execute(Input input) {
-        repository.create(
+    public Output execute(Input input) {
+        var user = repository.create(
                 new User(
                         null,
                         input.name(),
@@ -23,9 +25,14 @@ public class CreateUserUseCase {
                         Role.valueOf(input.role.name())
                 )
         );
+
+        return new Output(user.id());
     }
 
     public record Input(String name, String email, String password, RoleUseCase role) {
+    }
+
+    public record Output(UUID id) {
     }
 
     public enum RoleUseCase {

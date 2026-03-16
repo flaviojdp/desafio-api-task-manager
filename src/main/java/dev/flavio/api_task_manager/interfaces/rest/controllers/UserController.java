@@ -20,7 +20,7 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<?> create(@RequestBody @Valid UserCreateRequest user){
-        createUserUseCase.execute(mapper.toInput(user));
-        return ResponseEntity.noContent().build();
+        var domain = createUserUseCase.execute(mapper.toInput(user));
+        return ResponseEntity.ok(domain.id());
     }
 }

@@ -18,9 +18,9 @@ public class UserPersistenceRepository implements UserRepository {
     private final UserPersistenceMapper mapper;
 
     @Override
-    public void create(User user) {
+    public User create(User user) {
         var entity = mapper.toEntity(user);
-        dataSource.save(entity);
+        return mapper.toDomain(dataSource.save(entity));
     }
 
     @Override
