@@ -4,15 +4,13 @@ import dev.flavio.api_task_manager.domain.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.UUID;
-
 @Service
 @RequiredArgsConstructor
 public class DeleteProjectUseCase {
 
     private final ProjectRepository projectRepository;
 
-    public void execute(UUID id) {
+    public void execute(Long id) {
         if (projectRepository.findById(id).isEmpty()) {
             throw new IllegalArgumentException("Project not found");
         }

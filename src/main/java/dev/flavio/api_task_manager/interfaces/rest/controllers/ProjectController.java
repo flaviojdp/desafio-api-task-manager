@@ -14,7 +14,6 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RestController
@@ -37,7 +36,7 @@ public class ProjectController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProjectResponse> get(@PathVariable UUID id) {
+    public ResponseEntity<ProjectResponse> get(@PathVariable Long id) {
         Project project = getProjectUseCase.execute(id);
         return ResponseEntity.ok(mapper.toResponse(project));
     }
@@ -52,13 +51,13 @@ public class ProjectController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProjectResponse> update(@PathVariable UUID id, @RequestBody @Valid ProjectUpdateRequest request) {
+    public ResponseEntity<ProjectResponse> update(@PathVariable Long id, @RequestBody @Valid ProjectUpdateRequest request) {
         Project project = updateProjectUseCase.execute(id, mapper.toInput(request));
         return ResponseEntity.ok(mapper.toResponse(project));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
         deleteProjectUseCase.execute(id);
         return ResponseEntity.noContent().build();
     }

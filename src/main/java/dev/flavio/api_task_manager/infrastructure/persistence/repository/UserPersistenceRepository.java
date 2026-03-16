@@ -7,6 +7,10 @@ import dev.flavio.api_task_manager.infrastructure.persistence.mapper.UserPersist
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
 @Component
 @RequiredArgsConstructor
 public class UserPersistenceRepository implements UserRepository {
@@ -17,5 +21,15 @@ public class UserPersistenceRepository implements UserRepository {
     public void create(User user) {
         var entity = mapper.toEntity(user);
         dataSource.save(entity);
+    }
+
+    @Override
+    public Optional<User> findById(UUID id) {
+        return dataSource.findById(id).map(mapper::toDomain);
+    }
+
+    @Override
+    public List<User> findAllById(List<UUID> ids) {
+        return dataSource.findAll().stream().map(mapper::toDomain).toList();
     }
 }

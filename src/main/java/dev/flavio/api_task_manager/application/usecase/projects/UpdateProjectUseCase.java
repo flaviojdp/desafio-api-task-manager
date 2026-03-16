@@ -17,7 +17,7 @@ public class UpdateProjectUseCase {
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
 
-    public Project execute(UUID id, Input input) {
+    public Project execute(Long id, Input input) {
         Project existingProject = projectRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Project not found"));
 
